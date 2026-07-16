@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoCampo | Soluciones agrícolas y tienda online</title>
+<meta name="description" content="EcoCampo ofrece fertilizantes, herramientas, asesoría agrícola, promociones y una guía gratuita para mejorar tus cultivos.">
+<style>
+:root{--green:#2f855a;--dark:#163c28;--yellow:#f6d365;--light:#edf8f1;--bg:#f7faf8;--card:#fff;--text:#193326;--muted:#6a7c72;--border:#dfe9e2;--danger:#b83232}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none}button,input,select,textarea{font:inherit}
+.topbar{padding:9px;text-align:center;background:var(--yellow);font-weight:800;color:var(--dark)}
+header{color:#fff;background:linear-gradient(135deg,#123a27,#2f855a)}
+nav{max-width:1220px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{color:#fff;font-size:1.35rem;font-weight:900}.menu{display:flex;gap:18px}.menu a{color:#fff;font-weight:700}
+.cart-btn,.admin-btn{padding:11px 15px;border:0;border-radius:999px;font-weight:900;cursor:pointer}.cart-btn{background:var(--yellow)}.admin-btn{background:#fff;color:var(--dark)}
+.hero{max-width:1220px;margin:auto;padding:70px 24px 90px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.badge{display:inline-block;padding:8px 13px;border-radius:999px;background:var(--yellow);color:var(--dark);font-weight:900}
+.hero h1{margin:20px 0;font-size:clamp(3rem,7vw,5.6rem);line-height:.96}.hero p{font-size:1.15rem;line-height:1.7;color:#e1efe6}
+.hero-card{padding:34px;border-radius:28px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2)}.hero-card .icon{font-size:4.4rem}
+.section{max-width:1220px;margin:auto;padding:85px 24px}.section h2{font-size:clamp(2rem,4vw,3.2rem)}
+.toolbar{display:grid;grid-template-columns:1fr 250px;gap:12px;margin:28px 0}.toolbar input,.toolbar select{padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{display:flex;flex-direction:column;padding:21px;border:1px solid var(--border);border-radius:22px;background:#fff}
+.product-img{display:grid;place-items:center;min-height:150px;border-radius:18px;background:var(--light);font-size:4.5rem}.category{width:max-content;margin-top:16px;padding:6px 9px;border-radius:999px;background:var(--light);color:var(--green);font-size:.75rem;font-weight:900}
+.product p{flex:1;color:var(--muted);line-height:1.55}.product-footer{display:flex;justify-content:space-between;align-items:center}.product-footer strong{font-size:1.25rem}.product-footer button{padding:10px 14px;border:0;border-radius:999px;background:var(--green);color:#fff;font-weight:900;cursor:pointer}
+.contact{max-width:1120px;margin:0 auto 80px;padding:40px;border-radius:26px;background:#fff;border:1px solid var(--border);display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}.contact form{display:grid;gap:12px}.contact input,.contact select,.contact textarea{padding:13px;border:1px solid var(--border);border-radius:10px}.contact button{padding:13px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:900}
+footer{padding:42px 6%;background:#102e20;color:#fff}footer a{color:var(--yellow)}
+.overlay{position:fixed;inset:0;display:none;background:rgba(0,0,0,.48);z-index:40}.overlay.active{display:block}
+.panel{position:fixed;top:0;right:-470px;width:min(470px,100%);height:100vh;z-index:50;background:#fff;display:flex;flex-direction:column;transition:.28s;box-shadow:-12px 0 35px rgba(0,0,0,.2)}.panel.active{right:0}
+.panel-header{padding:22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}.panel-header button{width:38px;height:38px;border:0;border-radius:50%}.panel-body{flex:1;overflow:auto;padding:18px 22px}.panel-footer{padding:20px;border-top:1px solid var(--border)}
+.cart-item{padding:15px 0;border-bottom:1px solid var(--border)}.cart-top{display:flex;justify-content:space-between;gap:14px}.cart-top h4{margin:0 0 5px}.controls{display:flex;align-items:center;gap:8px;margin-top:12px}.controls button{border:0;border-radius:50%;width:30px;height:30px}.controls .remove{margin-left:auto;width:auto;padding:0 10px;border-radius:999px;color:var(--danger)}
+.panel-footer input{width:100%;padding:11px;margin-bottom:8px;border:1px solid var(--border);border-radius:9px}.summary-row{display:flex;justify-content:space-between;margin:7px 0}.panel-footer>button{width:100%;padding:12px;border:0;border-radius:10px;margin-top:8px;font-weight:900}.save-order{background:var(--green);color:#fff}.wa-order{background:#25d366;color:#fff}.clear{background:var(--light)}
+.modal{position:fixed;inset:0;z-index:80;display:none;background:rgba(0,0,0,.55);padding:20px;overflow:auto}.modal.active{display:block}
+.admin-box{max-width:1200px;margin:30px auto;background:#fff;border-radius:22px;overflow:hidden}.admin-header{padding:22px;background:var(--dark);color:#fff;display:flex;justify-content:space-between;align-items:center}.admin-header button{border:0;border-radius:50%;width:38px;height:38px}
+.admin-login{max-width:420px;margin:80px auto;padding:30px;background:#fff;border-radius:20px}.admin-login input{width:100%;padding:12px;margin:7px 0;border:1px solid var(--border);border-radius:10px}.admin-login button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:900}
+.admin-content{padding:24px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.stat{padding:20px;border-radius:16px;background:var(--light)}.stat strong{display:block;font-size:1.6rem;color:var(--green)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tabs button{padding:10px 14px;border:0;border-radius:999px;background:var(--light);font-weight:800}.tabs button.active{background:var(--green);color:#fff}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}th{background:var(--light)}
+.hidden{display:none}.empty{text-align:center;color:var(--muted);padding:40px}
+.toast{position:fixed;left:50%;bottom:25px;z-index:100;padding:12px 18px;border-radius:999px;background:var(--dark);color:#fff;transform:translate(-50%,70px);opacity:0;transition:.25s}.toast.show{transform:translate(-50%,0);opacity:1}
+.wa{position:fixed;right:24px;bottom:24px;z-index:30;width:62px;height:62px;border:0;border-radius:50%;background:#25d366;color:#fff;font-size:1.7rem}
+@media(max-width:850px){.menu{display:none}.hero,.contact{grid-template-columns:1fr}.products,.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.hero{padding:55px 18px 75px}.products,.stats{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.section{padding:65px 18px}.contact{margin:0 18px 70px;padding:26px}}
+
+.marketing-strip{max-width:1180px;margin:-35px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:5}
+.marketing-strip article{padding:20px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 28px rgba(28,85,53,.10)}
+.marketing-strip strong{display:block;color:var(--green);font-size:1.35rem;margin-bottom:5px}
+.offer-banner{max-width:1140px;margin:0 auto 75px;padding:40px;border-radius:28px;background:linear-gradient(135deg,#f6d365,#f4b942);color:#173c2a;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.offer-banner h2{margin:6px 0;font-size:clamp(2rem,4vw,3rem)}
+.offer-banner .offer-code{display:inline-block;padding:10px 16px;border-radius:999px;background:#173c2a;color:#fff;font-weight:900;letter-spacing:1px}
+.offer-banner button{padding:14px 20px;border:0;border-radius:999px;background:#173c2a;color:#fff;font-weight:900;cursor:pointer}
+.marketing-section{max-width:1200px;margin:auto;padding:0 24px 85px}
+.marketing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.marketing-card{padding:28px;border-radius:22px;background:#fff;border:1px solid var(--border)}
+.marketing-card .icon{font-size:2.3rem}
+.marketing-card p{color:var(--muted);line-height:1.6}
+.testimonials{max-width:1200px;margin:auto;padding:0 24px 85px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testimonial{padding:26px;border-radius:22px;background:#fff;border:1px solid var(--border)}
+.testimonial .stars{color:#e1a800;font-size:1.1rem}
+.testimonial p{color:var(--muted);line-height:1.65}
+.lead-magnet{max-width:1140px;margin:0 auto 85px;padding:42px;border-radius:28px;background:linear-gradient(135deg,#153c29,#2f855a);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.lead-magnet p{color:#dcebe1;line-height:1.7}
+.lead-magnet form{display:grid;gap:11px}
+.lead-magnet input{padding:13px;border:0;border-radius:10px}
+.lead-magnet button{padding:13px;border:0;border-radius:10px;background:var(--yellow);color:var(--dark);font-weight:900;cursor:pointer}
+.urgency{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:999px;background:#fff3c4;color:#7a5500;font-weight:800}
+.trust-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.trust-row span{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.13);font-weight:700}
+@media(max-width:850px){.marketing-strip,.marketing-grid,.testimonials{grid-template-columns:1fr 1fr}.lead-magnet{grid-template-columns:1fr}}
+@media(max-width:620px){.marketing-strip,.marketing-grid,.testimonials{grid-template-columns:1fr}.offer-banner{margin-left:18px;margin-right:18px;flex-direction:column;align-items:flex-start}.lead-magnet{margin-left:18px;margin-right:18px;padding:28px}}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">🔥 Oferta de temporada: 10% de descuento con el código <strong>ECO10</strong> · Atención por WhatsApp al 978876191</div>
+
+<header>
+<nav>
+  <a class="brand" href="#">🌱 EcoCampo</a>
+  <div class="menu">
+    <a href="#productos">Productos</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://www.facebook.com/ECCOCAMPO/?locale=es_LA" target="_blank">Facebook</a>
+  </div>
+  <div>
+    <button class="admin-btn" onclick="openAdmin()">Administrador</button>
+    <button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="badge">Soluciones para el agricultor peruano</span>
+    <h1>El campo avanza contigo</h1>
+    <p>Soluciones agrícolas confiables para mejorar el rendimiento de tus cultivos. Compra fácil, recibe asesoría y realiza tu pedido directamente por WhatsApp.</p>
+  </div>
+  <div class="trust-row"><span>✅ Compra segura</span><span>👨‍🌾 Asesoría especializada</span><span>📲 Atención rápida</span></div>
+  </div>
+  <div class="hero-card">
+    <div class="icon">🚜</div>
+    <h2>Abre con doble clic</h2>
+    <p>Todos los datos se guardan en este navegador mediante almacenamiento local.</p>
+  </div>
+</section>
+</header>
+
+<section class="marketing-strip">
+  <article><strong>+17 mil</strong><span>Seguidores en Facebook</span></article>
+  <article><strong>9 productos</strong><span>Catálogo agrícola</span></article>
+  <article><strong>10% OFF</strong><span>Con código ECO10</span></article>
+  <article><strong>Atención directa</strong><span>Por WhatsApp</span></article>
+</section>
+
+<section class="section" style="padding-bottom:35px">
+  <div class="offer-banner">
+    <div>
+      <span>OFERTA ESPECIAL</span>
+      <h2>Mejora tus cultivos y ahorra hoy</h2>
+      <p>Usa el cupón <span class="offer-code">ECO10</span> en tu carrito.</p>
+      <span class="urgency">⏳ Promoción por tiempo limitado</span>
+    </div>
+    <button onclick="document.getElementById('productos').scrollIntoView()">Ver productos</button>
+  </div>
+</section>
+
+
+<section class="section" id="productos">
+  <h2>Productos agrícolas</h2>
+  <div class="toolbar">
+    <input id="search" placeholder="Buscar producto..." oninput="renderProducts()">
+    <select id="category" onchange="renderProducts()">
+      <option value="">Todas las categorías</option>
+      <option>Fertilizantes</option>
+      <option>Control de plagas</option>
+      <option>Agroquímicos</option>
+      <option>Herramientas</option>
+    </select>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+
+<section class="marketing-section">
+  <div style="max-width:700px;margin-bottom:30px">
+    <span class="badge">¿Por qué elegir EcoCampo?</span>
+    <h2 style="font-size:clamp(2rem,4vw,3rem)">Más que productos: soluciones para tu campo</h2>
+  </div>
+  <div class="marketing-grid">
+    <article class="marketing-card"><div class="icon">🌱</div><h3>Productos seleccionados</h3><p>Alternativas agrícolas pensadas para mejorar la productividad y el cuidado de tus cultivos.</p></article>
+    <article class="marketing-card"><div class="icon">👨‍🌾</div><h3>Asesoría personalizada</h3><p>Recibe orientación para elegir el producto más adecuado según tu cultivo y necesidad.</p></article>
+    <article class="marketing-card"><div class="icon">📲</div><h3>Compra rápida</h3><p>Agrega productos al carrito y envía tu pedido directamente por WhatsApp.</p></article>
+  </div>
+</section>
+
+<section class="testimonials">
+  <article class="testimonial"><div class="stars">★★★★★</div><p>“La atención fue rápida y me ayudaron a elegir el fertilizante correcto.”</p><strong>Jorge, agricultor</strong></article>
+  <article class="testimonial"><div class="stars">★★★★★</div><p>“El pedido por WhatsApp fue sencillo y pude resolver mis dudas.”</p><strong>Rosa, productora</strong></article>
+  <article class="testimonial"><div class="stars">★★★★★</div><p>“La página es clara, rápida y tiene productos útiles para el campo.”</p><strong>Luis, emprendedor agrícola</strong></article>
+</section>
+
+<section class="lead-magnet">
+  <div>
+    <span class="badge">Contenido gratuito</span>
+    <h2>Recibe una guía para mejorar el rendimiento de tus cultivos</h2>
+    <p>Déjanos tus datos y accede a recomendaciones prácticas, promociones y novedades de EcoCampo.</p>
+  </div>
+  <form onsubmit="saveLead(event)">
+    <input id="leadName" required placeholder="Nombre completo">
+    <input id="leadPhone" required placeholder="Celular">
+    <input id="leadEmail" type="email" required placeholder="Correo electrónico">
+    <button>Quiero recibir la guía</button>
+  </form>
+</section>
+
+<section class="contact" id="contacto">
+  <div>
+    <span class="badge">Asesoría agrícola</span>
+    <h2>Déjanos tu consulta</h2>
+    <p>La consulta quedará guardada y podrá verse desde el panel de administración.</p>
+  </div>
+  <form id="contactForm">
+    <input id="contactName" required placeholder="Nombre completo">
+    <input id="contactPhone" required placeholder="Celular">
+    <select id="contactCrop" required>
+      <option value="">Selecciona cultivo</option>
+      <option>Cacao</option><option>Café</option><option>Arroz</option><option>Maíz</option><option>Otro</option>
+    </select>
+    <textarea id="contactMessage" rows="5" required placeholder="Escribe tu consulta"></textarea>
+    <button>Guardar consulta</button>
+  </form>
+</section>
+
+<footer>
+  <strong>🌱 EcoCampo</strong>
+  <p>Productos agrícolas, asesoría técnica y soluciones sostenibles.</p>
+  <a href="https://www.facebook.com/ECCOCAMPO/?locale=es_LA" target="_blank">Facebook oficial</a>
+</footer>
+
+<div id="overlay" class="overlay" onclick="closeCart()"></div>
+
+<aside id="cartPanel" class="panel">
+  <div class="panel-header">
+    <div><small>Tu compra</small><h2>Carrito</h2></div>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems" class="panel-body"></div>
+  <div class="panel-footer">
+    <input id="clientName" placeholder="Nombre completo">
+    <input id="clientPhone" placeholder="Celular">
+    <input id="clientEmail" type="email" placeholder="Correo opcional">
+    <input id="coupon" placeholder="Cupón ECO10" oninput="renderCart()">
+    <div class="summary-row"><span>Subtotal</span><strong id="subtotal">S/ 0.00</strong></div>
+    <div class="summary-row"><span>Descuento</span><strong id="discount">S/ 0.00</strong></div>
+    <div class="summary-row"><span>Total</span><strong id="total">S/ 0.00</strong></div>
+    <button class="save-order" onclick="saveOrder()">Guardar pedido</button>
+    <button class="wa-order" onclick="sendWhatsApp()">Enviar por WhatsApp</button>
+    <button class="clear" onclick="clearCart()">Vaciar carrito</button>
+  </div>
+</aside>
+
+<div id="loginModal" class="modal">
+  <div class="admin-login">
+    <h2>Panel de administración</h2>
+    <p>Usuario: <strong>admin</strong><br>Contraseña: <strong>1234</strong></p>
+    <input id="adminUser" placeholder="Usuario">
+    <input id="adminPass" type="password" placeholder="Contraseña">
+    <button onclick="loginAdmin()">Ingresar</button>
+    <button onclick="closeAdmin()" style="margin-top:8px;background:#ddd;color:#222">Cancelar</button>
+  </div>
+</div>
+
+<div id="adminModal" class="modal">
+  <div class="admin-box">
+    <div class="admin-header">
+      <div><strong>🌱 EcoCampo</strong><br><small>Panel de administración local</small></div>
+      <button onclick="closeAdminPanel()">✕</button>
+    </div>
+    <div class="admin-content">
+      <div class="stats">
+        <div class="stat"><span>Pedidos</span><strong id="statOrders">0</strong></div>
+        <div class="stat"><span>Clientes</span><strong id="statClients">0</strong></div>
+        <div class="stat"><span>Consultas</span><strong id="statQueries">0</strong></div>
+        <div class="stat"><span>Total ventas</span><strong id="statSales">S/ 0.00</strong></div>
+      </div>
+
+      <div class="tabs">
+        <button id="tabOrders" class="active" onclick="showTab('orders')">Pedidos</button>
+        <button id="tabQueries" onclick="showTab('queries')">Consultas</button>
+        <button onclick="exportExcel()">📊 Descargar Excel</button>
+        <button onclick="clearAllData()" style="background:#fdeaea;color:#a22">Borrar datos</button>
+      </div>
+
+      <div id="ordersSection">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Cliente</th><th>Celular</th><th>Productos</th><th>Total</th><th>Fecha</th></tr></thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="queriesSection" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nombre</th><th>Celular</th><th>Cultivo</th><th>Consulta</th><th>Fecha</th></tr></thead>
+            <tbody id="queriesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="wa" onclick="sendGeneralWhatsApp()">💬</button>
+<div id="toast" class="toast"></div>
+
+<script>
+const WHATSAPP_NUMBER="51978876191";
+const products=[
+{id:1,name:"Fertilizante Orgánico",price:45.90,category:"Fertilizantes",icon:"🌿",desc:"Mejora la nutrición del suelo y favorece el crecimiento saludable."},
+{id:2,name:"Insecticida Ecológico",price:39.90,category:"Control de plagas",icon:"🐞",desc:"Ayuda a proteger los cultivos contra insectos y plagas."},
+{id:3,name:"Herbicida Agrícola",price:58.50,category:"Agroquímicos",icon:"🌾",desc:"Control eficiente de malezas para mantener limpio el terreno."},
+{id:4,name:"Pulverizador Manual",price:79.00,category:"Herramientas",icon:"🧴",desc:"Ideal para aplicar fertilizantes e insecticidas."},
+{id:5,name:"Kit de Herramientas",price:120.00,category:"Herramientas",icon:"🧰",desc:"Incluye herramientas esenciales para labores agrícolas."},
+{id:6,name:"Mejorador de Suelo",price:64.90,category:"Fertilizantes",icon:"🌱",desc:"Mejora la estructura y retención de nutrientes."},
+{id:7,name:"Fungicida Preventivo",price:52.00,category:"Control de plagas",icon:"🍃",desc:"Ayuda a prevenir enfermedades producidas por hongos."},
+{id:8,name:"Abono Granulado",price:35.50,category:"Fertilizantes",icon:"🪴",desc:"Aporte equilibrado de nutrientes para diferentes cultivos."},
+{id:9,name:"Guantes de Campo",price:18.90,category:"Herramientas",icon:"🧤",desc:"Protección cómoda para trabajos agrícolas diarios."}
+];
+
+let cart=JSON.parse(localStorage.getItem("eco_cart")||"[]");
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;
+ const list=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
+ document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-img">${p.icon}</div><span class="category">${p.category}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="product-footer"><strong>S/ ${p.price.toFixed(2)}</strong><button onclick="addToCart(${p.id})">Agregar</button></div></article>`).join("");
+}
+function addToCart(id){const p=products.find(x=>x.id===id),i=cart.find(x=>x.id===id);i?i.qty++:cart.push({id:p.id,name:p.name,price:p.price,qty:1});saveCart();openCart()}
+function saveCart(){localStorage.setItem("eco_cart",JSON.stringify(cart));renderCart()}
+function changeQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);saveCart()}
+function clearCart(){cart=[];saveCart()}
+function totals(){const sub=cart.reduce((a,x)=>a+x.price*x.qty,0),code=document.getElementById("coupon").value.trim().toUpperCase(),disc=code==="ECO10"?sub*.10:0;return{sub,disc,total:sub-disc}}
+function renderCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><div class="cart-top"><div><h4>${x.name}</h4><span>S/ ${x.price.toFixed(2)} c/u</span></div><strong>S/ ${(x.price*x.qty).toFixed(2)}</strong></div><div class="controls"><button onclick="changeQty(${x.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${x.id},1)">+</button><button class="remove" onclick="removeItem(${x.id})">Eliminar</button></div></div>`).join(""):'<div class="empty">Tu carrito está vacío.</div>';
+ const t=totals();document.getElementById("subtotal").textContent=`S/ ${t.sub.toFixed(2)}`;document.getElementById("discount").textContent=`S/ ${t.disc.toFixed(2)}`;document.getElementById("total").textContent=`S/ ${t.total.toFixed(2)}`;
+}
+function openCart(){document.getElementById("cartPanel").classList.add("active");document.getElementById("overlay").classList.add("active")}
+function closeCart(){document.getElementById("cartPanel").classList.remove("active");document.getElementById("overlay").classList.remove("active")}
+function saveOrder(){
+ const name=document.getElementById("clientName").value.trim(),phone=document.getElementById("clientPhone").value.trim(),email=document.getElementById("clientEmail").value.trim();
+ if(!name||!phone){toast("Completa nombre y celular");return}
+ if(!cart.length){toast("El carrito está vacío");return}
+ const orders=JSON.parse(localStorage.getItem("eco_orders")||"[]"),t=totals();
+ orders.push({id:Date.now(),name,phone,email,items:[...cart],subtotal:t.sub,discount:t.disc,total:t.total,date:new Date().toLocaleString()});
+ localStorage.setItem("eco_orders",JSON.stringify(orders));
+ cart=[];saveCart();toast("Pedido guardado correctamente");
+}
+function sendWhatsApp(){if(!cart.length){toast("El carrito está vacío");return}const t=totals(),lines=cart.map(x=>`• ${x.name} x${x.qty} = S/ ${(x.price*x.qty).toFixed(2)}`).join("\n"),msg=`Hola, EcoCampo. Quiero realizar este pedido:\n\n${lines}\n\nTotal: S/ ${t.total.toFixed(2)}`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank")}
+document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();const queries=JSON.parse(localStorage.getItem("eco_queries")||"[]");queries.push({name:contactName.value.trim(),phone:contactPhone.value.trim(),crop:contactCrop.value,message:contactMessage.value.trim(),date:new Date().toLocaleString()});localStorage.setItem("eco_queries",JSON.stringify(queries));e.target.reset();toast("Consulta guardada")});
+function openAdmin(){document.getElementById("loginModal").classList.add("active")}
+function closeAdmin(){document.getElementById("loginModal").classList.remove("active")}
+function loginAdmin(){if(adminUser.value==="admin"&&adminPass.value==="1234"){closeAdmin();renderAdmin();document.getElementById("adminModal").classList.add("active")}else toast("Datos incorrectos")}
+function closeAdminPanel(){document.getElementById("adminModal").classList.remove("active")}
+function renderAdmin(){
+ const orders=JSON.parse(localStorage.getItem("eco_orders")||"[]"),queries=JSON.parse(localStorage.getItem("eco_queries")||"[]"),leads=JSON.parse(localStorage.getItem("eco_leads")||"[]");
+ document.getElementById("statOrders").textContent=orders.length;document.getElementById("statClients").textContent=new Set(orders.map(o=>o.phone)).size;document.getElementById("statQueries").textContent=queries.length;document.getElementById("statSales").textContent=`S/ ${orders.reduce((a,o)=>a+o.total,0).toFixed(2)}`;
+ document.getElementById("ordersTable").innerHTML=orders.length?orders.slice().reverse().map(o=>`<tr><td>${o.id}</td><td>${o.name}</td><td>${o.phone}</td><td>${o.items.map(i=>`${i.name} x${i.qty}`).join("<br>")}</td><td>S/ ${o.total.toFixed(2)}</td><td>${o.date}</td></tr>`).join(""):'<tr><td colspan="6">No hay pedidos.</td></tr>';
+ document.getElementById("queriesTable").innerHTML=queries.length?queries.slice().reverse().map(q=>`<tr><td>${q.name}</td><td>${q.phone}</td><td>${q.crop}</td><td>${q.message}</td><td>${q.date}</td></tr>`).join(""):'<tr><td colspan="5">No hay consultas.</td></tr>';
+}
+function showTab(tab){ordersSection.classList.toggle("hidden",tab!=="orders");queriesSection.classList.toggle("hidden",tab!=="queries");tabOrders.classList.toggle("active",tab==="orders");tabQueries.classList.toggle("active",tab==="queries")}
+function escapeXml(value){
+ return String(value??"")
+   .replace(/&/g,"&amp;")
+   .replace(/</g,"&lt;")
+   .replace(/>/g,"&gt;")
+   .replace(/"/g,"&quot;")
+   .replace(/'/g,"&apos;");
+}
+
+function excelCell(value,type="String",style=""){
+ const styleAttr=style?` ss:StyleID="${style}"`:"";
+ return `<Cell${styleAttr}><Data ss:Type="${type}">${escapeXml(value)}</Data></Cell>`;
+}
+
+function exportExcel(){
+ const orders=JSON.parse(localStorage.getItem("eco_orders")||"[]");
+ const queries=JSON.parse(localStorage.getItem("eco_queries")||"[]");
+
+ if(!orders.length && !queries.length){
+   toast("Todavía no hay datos para descargar.");
+   return;
+ }
+
+ let ordersRows="";
+ orders.forEach(order=>{
+   if(order.items && order.items.length){
+     order.items.forEach(item=>{
+       ordersRows += `<Row>
+         ${excelCell(order.id,"Number")}
+         ${excelCell(order.name)}
+         ${excelCell(order.phone)}
+         ${excelCell(order.email||"")}
+         ${excelCell(item.name)}
+         ${excelCell(Number(item.price||0),"Number","Currency")}
+         ${excelCell(Number(item.qty||0),"Number")}
+         ${excelCell(Number((item.price*item.qty).toFixed(2)),"Number","Currency")}
+         ${excelCell(Number((order.discount||0).toFixed(2)),"Number","Currency")}
+         ${excelCell(Number((order.total||0).toFixed(2)),"Number","Currency")}
+         ${excelCell(order.date)}
+       </Row>`;
+     });
+   }
+ });
+
+ if(!ordersRows){
+   ordersRows=`<Row>${excelCell("Sin pedidos")}</Row>`;
+ }
+
+ let queryRows="";
+ queries.forEach(query=>{
+   queryRows += `<Row>
+     ${excelCell(query.name)}
+     ${excelCell(query.phone)}
+     ${excelCell(query.crop)}
+     ${excelCell(query.message)}
+     ${excelCell(query.date)}
+   </Row>`;
+ });
+
+ if(!queryRows){
+   queryRows=`<Row>${excelCell("Sin consultas")}</Row>`;
+ }
+
+ const workbook=`<?xml version="1.0"?>
+ <?mso-application progid="Excel.Sheet"?>
+ <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+   <Style ss:ID="Default" ss:Name="Normal">
+     <Alignment ss:Vertical="Bottom"/>
+     <Borders/><Font/><Interior/><NumberFormat/><Protection/>
+   </Style>
+   <Style ss:ID="Header">
+     <Font ss:Bold="1"/>
+     <Interior ss:Color="#D9EAD3" ss:Pattern="Solid"/>
+   </Style>
+   <Style ss:ID="Currency">
+     <NumberFormat ss:Format="&quot;S/ &quot;0.00"/>
+   </Style>
+ </Styles>
+
+ <Worksheet ss:Name="Pedidos">
+   <Table>
+     <Column ss:Width="80"/><Column ss:Width="140"/><Column ss:Width="95"/>
+     <Column ss:Width="160"/><Column ss:Width="180"/><Column ss:Width="95"/>
+     <Column ss:Width="70"/><Column ss:Width="110"/><Column ss:Width="110"/>
+     <Column ss:Width="100"/><Column ss:Width="130"/>
+     <Row>
+       ${excelCell("ID pedido","String","Header")}
+       ${excelCell("Cliente","String","Header")}
+       ${excelCell("Celular","String","Header")}
+       ${excelCell("Correo","String","Header")}
+       ${excelCell("Producto","String","Header")}
+       ${excelCell("Precio unitario","String","Header")}
+       ${excelCell("Cantidad","String","Header")}
+       ${excelCell("Subtotal producto","String","Header")}
+       ${excelCell("Descuento pedido","String","Header")}
+       ${excelCell("Total pedido","String","Header")}
+       ${excelCell("Fecha","String","Header")}
+     </Row>
+     ${ordersRows}
+   </Table>
+ </Worksheet>
+
+ <Worksheet ss:Name="Consultas">
+   <Table>
+     <Column ss:Width="150"/><Column ss:Width="100"/><Column ss:Width="100"/>
+     <Column ss:Width="300"/><Column ss:Width="130"/>
+     <Row>
+       ${excelCell("Nombre","String","Header")}
+       ${excelCell("Celular","String","Header")}
+       ${excelCell("Cultivo","String","Header")}
+       ${excelCell("Consulta","String","Header")}
+       ${excelCell("Fecha","String","Header")}
+     </Row>
+     ${queryRows}
+   </Table>
+ </Worksheet>
+ </Workbook>`;
+
+ const blob=new Blob(["\ufeff",workbook],{type:"application/vnd.ms-excel"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ const today=new Date();
+ link.href=url;
+ link.download=`Reporte_EcoCampo_${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}.xls`;
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast("Archivo de Excel descargado correctamente.");
+}
+function clearAllData(){if(confirm("¿Seguro que deseas borrar todos los datos?")){localStorage.removeItem("eco_orders");localStorage.removeItem("eco_queries");renderAdmin();toast("Datos borrados")}}
+function sendGeneralWhatsApp(){window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, EcoCampo. Quiero información sobre sus productos.")}`,"_blank")}
+
+function saveLead(event){
+ event.preventDefault();
+
+ const lead={
+   name:document.getElementById("leadName").value.trim(),
+   phone:document.getElementById("leadPhone").value.trim(),
+   email:document.getElementById("leadEmail").value.trim(),
+   date:new Date().toLocaleString(),
+   downloadedGuide:true
+ };
+
+ const leads=JSON.parse(localStorage.getItem("eco_leads")||"[]");
+ leads.push(lead);
+ localStorage.setItem("eco_leads",JSON.stringify(leads));
+
+ const link=document.createElement("a");
+ link.href="Guia_EcoCampo_Profesional.pdf";
+ link.download="Guia_EcoCampo_Profesional.pdf";
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+
+ event.target.reset();
+ toast("¡Gracias! Tu guía se está descargando.");
+});
+ localStorage.setItem("eco_leads",JSON.stringify(leads));
+ event.target.reset();
+ toast("Datos registrados. Gracias por tu interés.");
+}
+
+renderProducts();renderCart();
+</script>
+</body>
+</html>
